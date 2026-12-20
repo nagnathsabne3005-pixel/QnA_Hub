@@ -14,7 +14,7 @@
         session_start();
         include('./Client/header.php');
 
-        if (isset($_GET['signup']) && !$_SESSION['user']['username']) {
+        if (isset($_GET['signup']) && empty($_SESSION['user']['username'])) {
             include('./Client/sign-up.php'); 
         }
         elseif (isset($_GET['login'])) {
