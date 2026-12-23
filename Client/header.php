@@ -14,7 +14,7 @@
         <?php
         if(!empty($_SESSION['user']['username'])){ ?>
           <li class="nav-item">
-            <a class="nav-link" href="?login=true">Logout</a>
+            <a class="nav-link" href="./Server/requests.php?logout=true">Logout</a>
           </li>
         <?php }?>
         <?php
