@@ -11,12 +11,9 @@
         </div>
         <div class="col-6 offset-sm-3 margin-bottom-15">
             <label for="category" class="form-label">Category</label>
-            <select class="form-control" name="category" id="category">
-                <option value="">College</option>
-                <option value="">Coding</option>
-                <option value="">Science</option>
-                <option value="">Creative</option>
-            </select>
+            <?php
+            include('./Client/category.php');
+            ?>
         </div>
         <div class="col-6 offset-sm-3">
             <button type="submit" name="login" class="btn btn-primary">Submit</button>
