@@ -13,7 +13,7 @@ if(isset($_POST['signup'])){
     $result = $user->execute();
 
     if($result){
-        $_SESSION["user"] = ["username"=>$username, "email"=>$email];
+        $_SESSION["user"] = ["username"=>$username, "email"=>$email, "user_id"=>$user->insert_id];
         header("Location: /QnA_Hub");
     }else{
         echo "New user not registered.";
@@ -24,11 +24,13 @@ elseif(isset($_POST['login'])){
     $password = $_POST['password'];
     $query = "select * from `users` where email = '$email' and password = '$password'";
     $result = $conn->query($query);
+    $user_id = 0;
     if($result->num_rows == 1){
         foreach($result as $row){
             $username = $row['username'];
+            $user_id = $row['id'];
         }
-        $_SESSION["user"] = ["username"=>$username, "email"=>$email];
+        $_SESSION["user"] = ["username"=>$username, "email"=>$email, "user_id"=>$user_id];
         header("Location: /QnA_Hub");
     }
     else{
@@ -38,5 +40,22 @@ elseif(isset($_POST['login'])){
 elseif(isset($_GET['logout'])){
     session_unset();
     header("Location: /QnA_Hub");
+}
+elseif(isset($_POST['ask'])){
+
+    $title = $_POST['title'];
+    $description = $_POST['description'];
+    $category_id = $_POST['category'];
+    $user_id = $_SESSION['user']['user_id'];
+
+    $question = $conn->prepare("INSERT INTO `questions` (`id`, `title`, `description`, `category_id`, `user_id`) VALUES (NULL, '$title', '$description', '$category_id', '$user_id');");
+    
+    $result = $question->execute();
+
+    if($result){
+        header("Location: /QnA_Hub");
+    }else{
+        echo "An error occurred.";
+    }
 }
 ?>
