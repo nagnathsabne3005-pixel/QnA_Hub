@@ -20,8 +20,11 @@
         elseif (isset($_GET['login'])) {
             include('./Client/login.php'); 
         }
-        else {
-            # code...
+        elseif (isset($_GET['ask'])) {
+            include('./Client/ask.php'); 
+        }
+        else{
+
         }
     ?>
 </body>
