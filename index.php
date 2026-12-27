@@ -27,6 +27,10 @@
             $qid = $_GET['q-id'];
             include('./Client/question-details.php'); 
         }
+        elseif (isset($_GET['c-id'])) {
+            $cid = $_GET['c-id'];
+            include('./Client/questions.php');
+        }
         else{
             include('./Client/questions.php');
         }
