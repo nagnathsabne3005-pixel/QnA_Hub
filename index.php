@@ -15,7 +15,7 @@
         include('./Client/header.php');
 
         if (isset($_GET['signup']) && empty($_SESSION['user']['username'])) {
-            include('./Client/sign-up.php'); 
+            include('./Client/sign-up.php');
         }
         elseif (isset($_GET['login'])) {
             include('./Client/login.php'); 
@@ -23,8 +23,12 @@
         elseif (isset($_GET['ask'])) {
             include('./Client/ask.php'); 
         }
+        elseif (isset($_GET['q-id'])) {
+            $qid = $_GET['q-id'];
+            include('./Client/question-details.php'); 
+        }
         else{
-
+            include('./Client/questions.php');
         }
     ?>
 </body>
