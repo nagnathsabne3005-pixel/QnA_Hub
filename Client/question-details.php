@@ -1,20 +1,36 @@
 <div class="container">
-    <h1 class="heading">Question</h1>
-    <div class="col-8">
-        <?php
-            include('./Common/db.php');
-            $query = "select * from questions where id = $qid";
-            $result = $conn->query($query);
-            $row = $result->fetch_assoc();
-            echo "<h4 class='margin-bottom-15 question-title'>Question : {$row['title']}</h4>
-                <p class='margin-bottom-15'>{$row['description']}</p>
-            ";
-            include("answers.php");
-        ?>
-        <form action="./Server/requests.php" method="post">
-            <input type="hidden" name="question_id" value="<?php echo $qid?>">
-            <textarea name="answer" class="form-control margin-bottom-15" placeholder="Type your answer..."></textarea>
-            <button class="btn btn-primary margin-bottom-15">Submit Answer</button>
-        </form>
+    <div class="row">
+        <h1 class="heading">Question</h1>
+        <div class="col-8">
+            <?php
+                include('./Common/db.php');
+                $query = "select * from questions where id = $qid";
+                $result = $conn->query($query);
+                $row = $result->fetch_assoc();
+                $cid = $row['category_id'];
+                echo "<h4 class='margin-bottom-15 question-title'>Question : {$row['title']}</h4>
+                    <p class='margin-bottom-15'>{$row['description']}</p>";
+                include("answers.php");
+            ?>
+            <form action="./Server/requests.php" method="post">
+                <input type="hidden" name="question_id" value="<?php echo $qid?>">
+                <textarea name="answer" class="form-control margin-bottom-15" placeholder="Type your answer..."></textarea>
+                <button class="btn btn-primary margin-bottom-15">Submit Answer</button>
+            </form>
+        </div>
+        <div class="col-4">
+            <h1 class="heading">Related Questions</h1>
+            <?php
+             $query = "select * from questions where category_id = $cid and id != $qid";
+             $result = $conn->query($query);
+             foreach($result as $row){
+                $id = $row['id'];
+                $title = $row['title'];
+                echo "<div class='question-list'>
+                    <h4><a href='?q-id=$id'>$title</a></h4>
+                    </div>";
+             }
+            ?>
+        </div>
     </div>
 </div>
