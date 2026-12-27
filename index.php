@@ -31,6 +31,14 @@
             $cid = $_GET['c-id'];
             include('./Client/questions.php');
         }
+        elseif (isset($_GET['u-id'])) {
+            $uid = $_GET['u-id'];
+            include('./Client/questions.php'); 
+        }
+        elseif (isset($_GET['latest'])) {
+            
+            include('./Client/questions.php'); 
+        }
         else{
             include('./Client/questions.php');
         }
