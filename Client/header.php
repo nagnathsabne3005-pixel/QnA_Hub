@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg navbar-light bg-light">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">
+  <div class="container">
+    <a class="navbar-brand" href="./">
         <img src="./Public/QnA-Hub-Education-Logo.png" alt="QnA Hub Logo">
     </a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -14,7 +14,7 @@
         <?php
         if(!empty($_SESSION['user']['username'])){ ?>
           <li class="nav-item">
-            <a class="nav-link" href="./Server/requests.php?logout=true">Logout</a>
+            <a class="nav-link" href="./Server/requests.php?logout=true">Logout(<?php echo ucfirst($_SESSION['user']['username']) ?>)</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="?ask=true">Ask a Question </a>
@@ -33,16 +33,13 @@
         </li>
         <?php }?>
         <li class="nav-item">
-          <a class="nav-link" href="#">Category</a>
-        </li>
-        <li class="nav-item">
           <a class="nav-link" href="?latest=true">Latest Questions</a>
         </li>
       </ul>
-      <form class="d-flex" action="">
+    </div>
+    <form class="d-flex" action="">
         <input class="form-control me-2" type="search" name="search" placeholder="Search Questions" aria-label="Search">
         <button class="btn btn-outline-success" type="submit">Search</button>
-      </form>
-    </div>
+    </form>
   </div>
 </nav>
