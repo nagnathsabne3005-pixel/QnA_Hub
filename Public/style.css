@@ -1,5 +1,5 @@
 body{
-    background-color: #6cafaf;
+    background-color: #c4cc7f;
 }
 img{
     width: 130px;
@@ -16,11 +16,11 @@ img{
 }
 
 .bg-light{
-    background-color: #438cf7 !important;
+    background-color: #2d5a60 !important;
 }
 
 .navbar-light .navbar-nav .nav-link {
-    color: black;
+    color: white;
 }
 
 .signup{
@@ -59,5 +59,17 @@ img{
     justify-content: space-between;
 }
 
+.navbar-light .navbar-nav .nav-link.active, .navbar-light .navbar-nav .show>.nav-link {
+    color: white;
+}
 
+.btn-outline-success {
+    color: #ffde04;
+    border-color: #ffde04;
+}
 
+.btn-outline-success:hover{
+    color: #2d5a60;
+    border-color: #ffde04;
+    background-color: #ffde04;
+}

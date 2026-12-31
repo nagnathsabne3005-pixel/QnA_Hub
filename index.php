@@ -6,6 +6,7 @@
     <title>QnA Hub</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <?php include('./Client/commonFiles.php'); ?>
 </head>
@@ -41,6 +42,20 @@
         elseif (isset($_GET['search'])){
             $search = $_GET['search'];
             include('./Client/questions.php');
+        }
+        elseif(isset($_SESSION['alert'])){
+            $alert = $_SESSION['alert'];
+            unset($_SESSION['alert']);
+    ?>
+        <script>
+            Swal.fire({
+                icon: <?php echo json_encode($alert['icon']); ?>,
+                title: <?php echo json_encode($alert['title']); ?>,
+                text: <?php echo json_encode($alert['text']); ?>,
+            });
+        </script>
+    <?php
+        include('./Client/questions.php');
         }
         else{
             include('./Client/questions.php');

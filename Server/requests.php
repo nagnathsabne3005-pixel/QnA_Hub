@@ -14,9 +14,20 @@ if(isset($_POST['signup'])){
 
     if($result){
         $_SESSION["user"] = ["username"=>$username, "email"=>$email, "user_id"=>$user->insert_id];
+        $_SESSION['alert'] = [
+            'icon' => 'success',
+            'title' => 'Welcome..',
+            'text' => 'User registered!'
+        ];
         header("Location: /QnA_Hub");
     }else{
-        echo "New user not registered.";
+        $_SESSION['alert'] = [
+            'icon' => 'error',
+            'title' => 'Oops...',
+            'text' => 'Something went wrong!'
+        ];
+
+        header("Location: /QnA_Hub");
     }
 }
 elseif(isset($_POST['login'])){
@@ -34,7 +45,14 @@ elseif(isset($_POST['login'])){
         header("Location: /QnA_Hub");
     }
     else{
-        echo "username or Password is incorrect";
+        $_SESSION['alert'] = [
+            'icon' => 'error',
+            'title' => 'Oops...',
+            'text' => 'Invalid email or password!'
+        ];
+
+        header("Location: /QnA_Hub");
+        
     }
 }
 elseif(isset($_GET['logout'])){
