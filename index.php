@@ -36,8 +36,11 @@
             include('./Client/questions.php'); 
         }
         elseif (isset($_GET['latest'])) {
-            
             include('./Client/questions.php'); 
+        }
+        elseif (isset($_GET['search'])){
+            $search = $_GET['search'];
+            include('./Client/questions.php');
         }
         else{
             include('./Client/questions.php');

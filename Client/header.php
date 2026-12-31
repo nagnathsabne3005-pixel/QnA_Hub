@@ -39,6 +39,10 @@
           <a class="nav-link" href="?latest=true">Latest Questions</a>
         </li>
       </ul>
+      <form class="d-flex" action="">
+        <input class="form-control me-2" type="search" name="search" placeholder="Search Questions" aria-label="Search">
+        <button class="btn btn-outline-success" type="submit">Search</button>
+      </form>
     </div>
   </div>
 </nav>
