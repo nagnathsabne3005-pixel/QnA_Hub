@@ -74,4 +74,14 @@ elseif(isset($_POST['answer'])){
         echo "An error occurred.";
     }
 }
+elseif(isset($_GET['delete'])){
+    $question_id = $_GET['delete'];
+    $query = "DELETE FROM questions WHERE id = $question_id";
+    $result = $conn->query($query);
+    if($result){
+        header("Location: /QnA_Hub/?u-id=".$_SESSION['user']['user_id']);
+    }else{
+        echo "An error occurred.";
+    }
+}
 ?>

@@ -27,7 +27,7 @@
                 $id = $row['id'];
                 echo "<div class='row question-list'>
                             <h4 class='my-question'><a href='?q-id=$id'>$title</a>";
-                echo (isset($_GET['u-id']))?"<a href='./Server/requests.php?delete=$uid'>Delete</a>":NULL;
+                echo (isset($_GET['u-id']))?"<a href='./Server/requests.php?delete=$id'>Delete</a>":NULL;
                 echo "</h4></div>";
                             
             }
